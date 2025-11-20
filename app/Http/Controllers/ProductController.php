@@ -102,13 +102,6 @@ class ProductController extends Controller
 
         if($request->hasFile('images')) {
 
-            // Hapus gambar lama dari storage
-            foreach ($product->productImages as $oldImage) {
-                Storage::disk('public')->delete($oldImage->image_url);
-            }
-
-            $product->productImages()->delete(); // Hapus record gambar lama di database
-
             foreach ($request->file('images') as $imageFile) {
                 $path = $imageFile->store('products', options: 'public');
                 ProductImage::create([
@@ -143,5 +136,22 @@ class ProductController extends Controller
         $product->delete();
 
         return redirect()->route('home')->with('success','Produk berhasil dihapus.');
+    }
+
+    public function destroyImage(ProductImage $productImage)
+    {
+        $product = $productImage->product;
+
+        if ($product->user_id !== Auth::id()) {
+            abort(403, 'Unauthorized action.');
+        }
+
+        // Hapus gambar dari storage
+        Storage::disk('public')->delete($productImage->image_url);
+
+        // Hapus record gambar dari database
+        $productImage->delete();
+
+        return back()->with('success', 'Gambar produk berhasil dihapus.');
     }
 }

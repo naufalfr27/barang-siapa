@@ -45,21 +45,33 @@
                             <x-input-error :messages="$errors->get('price')" class="mt-2" />
                         </div>
 
-                        <div class="mt-4">
-                            <x-input-label for="images" :value="__('Ganti Foto (Opsional - Foto lama akan dihapus)')" />
-                            
-                            <div class="flex gap-2 mt-2 mb-2">
+                        <x-input-label :value="__('Foto Saat Ini')" class="mb-2" />
+
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
                                 @foreach($product->productImages as $image)
-                                    <img src="{{ asset('storage/' . $image->image_url) }}" class="w-20 h-20 object-cover rounded border">
+                                    <div class="relative group">
+                                        <img src="{{ asset('storage/' . $image->image_url) }}" 
+                                            class="w-full h-32 object-cover rounded-lg border border-gray-200">
+                                        
+                                        <form action="{{ route('product-images.destroy', $image->id) }}" method="POST" class="absolute top-2 right-2">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" 
+                                                    onclick="return confirm('Hapus foto ini?')"
+                                                    class="bg-red-600 text-white rounded-full p-1 hover:bg-red-700 transition shadow-sm"
+                                                    title="Hapus Foto">
+                                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                                                </svg>
+                                            </button>
+                                        </form>
+                                    </div>
                                 @endforeach
                             </div>
 
+                            <x-input-label for="images" :value="__('Tambah Foto Baru (Opsional)')" />
                             <input id="images" type="file" name="images[]" multiple 
-                                   class="block w-full text-sm text-gray-900 border border-gray-300 rounded-lg cursor-pointer bg-gray-50 focus:outline-none mt-1">
-                            <p class="text-xs text-gray-500 mt-1">*Biarkan kosong jika tidak ingin mengganti foto.</p>
-                            <x-input-error :messages="$errors->get('images')" class="mt-2" />
-                            <x-input-error :messages="$errors->get('images.*')" class="mt-2" />
-                        </div>
+                                class="block w-full text-sm text-gray-900 border border-gray-300 rounded-lg cursor-pointer bg-gray-50 focus:outline-none mt-1">
 
                         <div class="flex items-center justify-end mt-6">
                             <x-primary-button>
