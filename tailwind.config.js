@@ -14,8 +14,26 @@ export default {
             fontFamily: {
                 sans: ['Figtree', ...defaultTheme.fontFamily.sans],
             },
+<<<<<<< HEAD
+=======
+            // MENAMBAHKAN PALET WARNA ANDA DI SINI
+            colors: {
+                brand: {
+                    black: '#121212',    // Background utama
+                    primary: '#4F08DF',  // Tombol utama / Header
+                    violet: '#9747FF',   // Aksen terang / Hover
+                    magenta: '#D22DC2',  // Aksen sekunder / Call to Action
+                    darkp: '#8A12C2',    // Varian ungu gelap
+                    lilac: '#C7ADFF',    // Teks secondary / Border halus
+                }
+            }
+>>>>>>> origin/frontend/ui-revamp
         },
     },
 
     plugins: [forms],
+<<<<<<< HEAD
 };
+=======
+};
+>>>>>>> origin/frontend/ui-revamp

@@ -101,7 +101,6 @@ class ProductController extends Controller
         ]);
 
         if($request->hasFile('images')) {
-
             foreach ($request->file('images') as $imageFile) {
                 $path = $imageFile->store('products', options: 'public');
                 ProductImage::create([

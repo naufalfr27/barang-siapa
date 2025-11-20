@@ -37,6 +37,9 @@ Route::middleware('auth')->group(function () {
     Route::delete('/products/{product}', [ProductController::class, 'destroy'])->name('products.destroy');
     Route::delete('/products-images/{productImage}', [ProductController::class, 'destroyImage'])->name('product-images.destroy');
 
+    
+
+
     Route::get('/jual-barang', [ProductController::class, 'create'])->name('products.create');
     Route::post('/jual-barang', [ProductController::class, 'store'])->name('products.store');
 
