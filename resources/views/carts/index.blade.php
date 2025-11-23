@@ -15,7 +15,11 @@
                 </div>
 
                 <div class="bg-[#161616] border border-white/10 rounded-2xl shadow-2xl overflow-hidden relative">
-                    
+                    @if (session('error'))
+                        <div class="mb-4 p-4 bg-red-500/10 border border-red-500 text-red-500 rounded-lg">
+                            {{ session('error') }}
+                        </div>
+                    @endif
                     @if($carts->isEmpty())
                         <div class="flex flex-col items-center justify-center py-20 px-4 text-center">
                             <div class="w-24 h-24 bg-[#0a0a0a] rounded-full flex items-center justify-center mb-6 shadow-[0_0_20px_rgba(151,71,255,0.1)] border border-white/5">
@@ -101,14 +105,16 @@
                                         </p>
                                     </div>
                                     
-                                    <button class="w-full md:w-auto px-8 py-4 bg-gradient-to-r from-brand-primary to-brand-violet hover:to-brand-magenta text-white rounded-xl font-bold shadow-[0_0_20px_rgba(79,8,223,0.3)] hover:shadow-[0_0_30px_rgba(151,71,255,0.5)] transform hover:-translate-y-1 transition-all duration-300">
-                                        Checkout Sekarang
-                                    </button>
+                                    <form action="{{ route('checkout.process') }}" method="POST">
+                                        @csrf
+                                        <button type="submit" class="w-full md:w-auto inline-flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-xl text-white bg-brand-primary hover:bg-brand-violet transition-all duration-300 shadow-lg shadow-brand-primary/25 hover:shadow-brand-violet/40 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-primary focus:ring-offset-[#161616]">
+                                            Checkout Sekarang
+                                        </button>
+                                    </form>
                                 </div>
                             </div>
                         </div>
                     @endif
-
                 </div>
             </div>
         </div>

@@ -34,4 +34,9 @@ class Product extends Model
     {
         return $this->hasMany(Cart::class);
     }
+
+    public function transactionDetails()
+    {
+        return $this->hasMany(TransactionDetail::class);
+    }
 }

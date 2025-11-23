@@ -69,4 +69,14 @@ class User extends Authenticatable
     {
         return $this->hasMany(Cart::class);
     }
+
+    public function transactions()
+    {
+        return $this->hasMany(Transaction::class);
+    }
+
+    public function sales()
+    {
+        return $this->hasMany(TransactionDetail::class, 'seller_id');
+    }
 }

@@ -12,7 +12,13 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        $middleware->alias(['Role.Check' => RoleCheck::class]);
+        $middleware->validateCsrfTokens(except: [
+            'midtrans-callback',
+        ]);
+        
+        $middleware->alias([
+            'Role.Check' => RoleCheck::class
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

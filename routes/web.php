@@ -1,8 +1,10 @@
 <?php
 
 use App\Http\Controllers\Admin\DashboardController;
-use App\Http\Controllers\admin\AdminProductController;
+use App\Http\Controllers\Admin\AdminProductController;
+use App\Http\Controllers\API\MidtransController;
 use App\Http\Controllers\CartController;
+use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProfileController;
@@ -21,6 +23,9 @@ Route::get('/category', [HomeController::class,'filterCategory'])->name('filter.
 
 Route::get('/seller/{user}', [SellerController::class, 'show'])->name('seller.show');
 
+// Route Khusus Webhook Midtrans (Tanpa Login)
+Route::post('/midtrans-callback', [MidtransController::class, 'callback']);
+
 
 /*
 |--------------------------------------------------------------------------
@@ -37,15 +42,15 @@ Route::middleware('auth')->group(function () {
     Route::delete('/products/{product}', [ProductController::class, 'destroy'])->name('products.destroy');
     Route::delete('/products-images/{productImage}', [ProductController::class, 'destroyImage'])->name('product-images.destroy');
 
-    
-
-
     Route::get('/jual-barang', [ProductController::class, 'create'])->name('products.create');
     Route::post('/jual-barang', [ProductController::class, 'store'])->name('products.store');
 
     Route::get('/cart', [CartController::class, 'index'])->name('carts.index');
     Route::post('/cart/{product}', [CartController::class, 'store'])->name('carts.store');
     Route::delete('/cart/{cart}', [CartController::class, 'destroy'])->name('carts.destroy');
+
+    Route::post('/checkout', [CheckoutController::class, 'process'])->name('checkout.process');
+    Route::get('/checkout/{transaction}', [CheckoutController::class, 'show'])->name('checkout.show');
 });
 
 /*

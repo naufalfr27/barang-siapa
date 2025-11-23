@@ -14,8 +14,6 @@ export default {
             fontFamily: {
                 sans: ['Figtree', ...defaultTheme.fontFamily.sans],
             },
-<<<<<<< HEAD
-=======
             // MENAMBAHKAN PALET WARNA ANDA DI SINI
             colors: {
                 brand: {
@@ -27,13 +25,9 @@ export default {
                     lilac: '#C7ADFF',    // Teks secondary / Border halus
                 }
             }
->>>>>>> origin/frontend/ui-revamp
         },
     },
 
     plugins: [forms],
-<<<<<<< HEAD
 };
-=======
-};
->>>>>>> origin/frontend/ui-revamp
+
