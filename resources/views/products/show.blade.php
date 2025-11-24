@@ -110,11 +110,6 @@
                                     + Keranjang
                                 </button>
                             </form>
-
-                            <button
-                                class="w-full flex items-center justify-center px-4 py-4 border border-transparent text-base font-bold rounded-xl text-white bg-brand-magenta hover:bg-brand-darkp shadow-lg md:col-span-2">
-                                Beli Sekarang
-                            </button>
                         </div>
                     </div>
                 </div>

@@ -102,7 +102,6 @@
                             </button>
                         </div>
                     </form>
->>>>>>> origin/frontend/ui-revamp
                 </div>
             </div>
         </div>

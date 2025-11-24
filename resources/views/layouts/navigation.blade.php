@@ -29,7 +29,7 @@
                             @endphp
                             
                             @forelse($navCategories as $cat)
-                                <a href="{{ route('filter.category', ['category' => $cat->name]) }}" class="block px-4 py-2.5 text-sm text-gray-300 hover:bg-brand-primary/20 hover:text-white transition-colors border-l-2 border-transparent hover:border-brand-violet">
+                                <a href="{{ route('filter.category', ['category' => $cat->slug]) }}" class="block px-4 py-2.5 text-sm text-gray-300 hover:bg-brand-primary/20 hover:text-white transition-colors border-l-2 border-transparent hover:border-brand-violet">
                                     {{ $cat->name }}
                                 </a>
                             @empty
@@ -59,23 +59,32 @@
                 {{-- Menu Katalog & Jual --}}
                 <div class="hidden lg:flex items-center gap-6 mr-2">
                     <a href="{{ route('home') }}" class="text-sm font-medium text-gray-300 hover:text-white transition-colors relative group">
-                        Katalog
+                        Belanja
                         <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-brand-violet transition-all group-hover:w-full"></span>
                     </a>
-                    <a href="{{ route('products.create') }}" class="text-sm font-medium text-gray-300 hover:text-white transition-colors relative group">
-                        Jual Barang
-                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-brand-magenta transition-all group-hover:w-full"></span>
-                    </a>
+                    
+                    @auth
+                        @if(!Auth::user()->isAdmin())
+                            <a href="{{ route('products.create') }}" class="text-sm font-medium text-gray-300 hover:text-white transition-colors relative group">
+                                Jual Barang
+                                <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-brand-magenta transition-all group-hover:w-full"></span>
+                            </a>
+                        @endif
+                    @endauth
                 </div>
 
                 <div class="h-6 w-px bg-white/10 hidden lg:block"></div>
 
-                {{-- Cart --}}
-                <a href="{{ route('carts.index') }}" class="relative p-2 text-gray-300 hover:text-white transition-colors group">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 group-hover:-translate-y-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
-                    </svg>
-                </a>
+                {{-- Cart (Hanya User Biasa) --}}
+                @auth
+                    @if(!Auth::user()->isAdmin())
+                        <a href="{{ route('carts.index') }}" class="relative p-2 text-gray-300 hover:text-white transition-colors group">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 group-hover:-translate-y-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                            </svg>
+                        </a>
+                    @endif
+                @endauth
 
                 {{-- USER LOGIN CHECK --}}
                 @if(Auth::check())
@@ -101,7 +110,7 @@
                                 </div>
 
                                 <x-dropdown-link :href="route('profile.edit')" class="text-white hover:bg-white/5 hover:text-white">Profile</x-dropdown-link>
-
+                                
                                 @if(!Auth::user()->isAdmin())
                                     <x-dropdown-link :href="route('histories.index')" class="text-white hover:bg-white/5 hover:text-white">Riwayat Belanja</x-dropdown-link>
                                 @endif
@@ -141,7 +150,7 @@
     {{-- Mobile search --}}
     <div x-show="searchOpen" x-transition style="display: none;" class="sm:hidden px-4 pb-4 border-b border-white/10 bg-[#0a0a0a]">
         <form action="{{ route('search') }}" method="GET" class="mt-2">
-            <input type="text" name="keyword" placeholder="Cari barang..." class="w-full bg-[#1A1A1A] border-white/10 rounded-lg text-white placeholder-gray-500 focus:border-brand-violet focus:ring-1 focus:ring-brand-violet h-10">
+            <input type="text" name="search" placeholder="Cari barang..." class="w-full bg-[#1A1A1A] border-white/10 rounded-lg text-white placeholder-gray-500 focus:border-brand-violet focus:ring-1 focus:ring-brand-violet h-10">
         </form>
     </div>
 
@@ -149,7 +158,13 @@
     <div :class="{'block': open, 'hidden': ! open}" class="hidden sm:hidden bg-[#0a0a0a] border-t border-white/10">
         <div class="pt-2 pb-3 space-y-1 px-2">
             <x-responsive-nav-link :href="route('home')" class="text-gray-300 hover:text-white hover:bg-white/10 rounded-lg">Belanja</x-responsive-nav-link>
-            <x-responsive-nav-link :href="route('products.create')" class="text-gray-300 hover:text-white hover:bg-white/10 rounded-lg">Jual Barang</x-responsive-nav-link>
+            
+            @auth
+                @if(!Auth::user()->isAdmin())
+                    <x-responsive-nav-link :href="route('products.create')" class="text-gray-300 hover:text-white hover:bg-white/10 rounded-lg">Jual Barang</x-responsive-nav-link>
+                    <x-responsive-nav-link :href="route('carts.index')" class="text-gray-300 hover:text-white hover:bg-white/10 rounded-lg">Keranjang</x-responsive-nav-link>
+                @endif
+            @endauth
         </div>
 
         {{-- USER MOBILE --}}
@@ -168,6 +183,9 @@
                 <div class="space-y-1">
                     <x-responsive-nav-link :href="route('profile.edit')" class="text-white hover:text-white">Profile</x-responsive-nav-link>
                     
+                    @if(!Auth::user()->isAdmin())
+                        <x-responsive-nav-link :href="route('histories.index')" class="text-white hover:text-white">Riwayat Belanja</x-responsive-nav-link>
+                    @endif
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
                         <x-responsive-nav-link :href="route('logout')" onclick="event.preventDefault(); this.closest('form').submit();" class="text-red-400 hover:text-red-300">Log Out</x-responsive-nav-link>
@@ -182,4 +200,3 @@
         @endif
     </div>
 </nav>
-
