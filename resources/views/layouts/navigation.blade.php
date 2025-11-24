@@ -102,6 +102,9 @@
 
                                 <x-dropdown-link :href="route('profile.edit')" class="text-white hover:bg-white/5 hover:text-white">Profile</x-dropdown-link>
 
+                                @if(!Auth::user()->isAdmin())
+                                    <x-dropdown-link :href="route('histories.index')" class="text-white hover:bg-white/5 hover:text-white">Riwayat Belanja</x-dropdown-link>
+                                @endif
                                 <div class="border-t border-white/10 my-1"></div>
 
                                 <form method="POST" action="{{ route('logout') }}">

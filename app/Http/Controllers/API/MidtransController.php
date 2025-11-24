@@ -29,10 +29,10 @@ class MidtransController extends Controller
         $status = $notification->transaction_status;
         $type = $notification->payment_type;
         $fraud = $notification->fraud_status;
-        $orderId = $notification->order_id; // Ini adalah invoice_number kita
+        $orderId = $notification->order_id; // Ini adalah invoice_number 
 
         // 4. Cari Transaksi di Database
-        $transaction = Transaction::where('invoice_number', $orderId)->first();
+        $transaction = Transaction::where('invoice_number', $orderId)->with('user')->first();
 
         if (!$transaction) {
             return response(['message' => 'Transaction not found'], 404);
@@ -54,6 +54,35 @@ class MidtransController extends Controller
         } elseif ($status == 'deny' || $status == 'expire' || $status == 'cancel') {
             $transaction->payment_status = 'failed'; // Gagal
         }
+
+        // === LOGIKA BLOCKCHAIN DIMULAI DI SINI ===
+        // hanya generate Hash kalau statusnya SUKSES (Settlement)
+        // dan Hash-nya belum ada (biar gak berubah-ubah kalau notif masuk 2x)
+        if($transaction->payment_status == 'settlement' && $transaction->transaction_hash == null){
+            // A. Cari Hash Terakhir (Previous Hash)
+            // cari transaksi SUKSES terakhir sebelum transaksi ini
+            $lastTransaction = Transaction::where('id', '<', $transaction->id)
+                                            ->where('payment_status', 'settlement')
+                                            ->whereNotNull('transaction_hash')
+                                            ->orderBy('id', 'desc')
+                                            ->first();
+            
+            // B. Tentukan Previous Hash
+            // Kalau gak ada transaksi sebelumnya, pakai "GENESIS_BLOCK" (Istilah blockchain untuk blok pertama)
+            $prevHash = $lastTransaction ? $lastTransaction->transaction_hash : 'GENESIS_BLOCK';
+
+            // C. Buat String Data
+            // Gabungan dari: Previous Hash + Invoice + Total + Email User
+            // Ini memastikan data saling terikat (Chaining)
+            $dataString = $prevHash . $transaction->invoice_number . $transaction->total_amount . $transaction->user->email;
+
+            // D. Generate Hash (SHA-256)
+            $newHash = hash('sha256', $dataString);
+
+            // E. Simpan ke Transaksi ini
+            $transaction->transaction_hash = $newHash;
+        }
+        // === LOGIKA BLOCKCHAIN SELESAI ===
 
         // 6. Simpan Status Transaksi
         $transaction->save();
