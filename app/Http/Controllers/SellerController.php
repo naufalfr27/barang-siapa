@@ -24,6 +24,11 @@ class SellerController extends Controller
             $query->latest()->with('productImages');            
         }]);
 
-        return view('seller.show', compact('user', 'isOwner'));
+        $reviews = $user->reviewReceived()
+                        ->with('transactionDetail.transaction.user')
+                        ->latest()
+                        ->get();
+
+        return view('seller.show', compact('user', 'isOwner', 'reviews'));
     }
 }

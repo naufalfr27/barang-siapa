@@ -79,4 +79,29 @@ class User extends Authenticatable
     {
         return $this->hasMany(TransactionDetail::class, 'seller_id');
     }
+
+    // Ambil semua review milik User ini (sebagai PENJUAL)
+    public function reviewReceived()
+    {
+        return $this->hasManyThrough(
+            Review::class,              // Model Tujuan (Review)
+            TransactionDetail::class,   // Model Perantara (Detail Transaksi)
+            'seller_id',                // FK di tabel Perantara (transaction_details.seller_id)
+            'transaction_detail_id',    // FK di tabel Tujuan (reviews.transaction_detail_id)
+            'id',                       // PK lokal (users.id)
+            'id'                        // PK perantara (transaction_details.id)
+        );
+    }
+
+    // Helper buat ngambil rata-rata rating (misal: 4.5)
+    public function averageRating()
+    {
+        return $this->reviewReceived()->avg('rating') ?? 0; // Kalo ga ada review, balikin 0
+    }
+
+    // Helper buat ngambil jumlah review (misal: 10 ulasan)
+    public function reviewCount()
+    {
+        return $this->reviewReceived()->count();
+    }
 }

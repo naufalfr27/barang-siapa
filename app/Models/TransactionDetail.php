@@ -28,4 +28,9 @@ class TransactionDetail extends Model
     {
         return $this->belongsTo(User::class, 'seller_id');
     }
+
+    public function review()
+    {
+        return $this->hasOne(Review::class);
+    }
 }

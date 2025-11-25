@@ -81,6 +81,11 @@
                                 <p class="text-sm text-gray-400 group-hover:text-brand-lilac transition-colors">Penjual
                                 </p>
                                 <p class="text-lg font-bold text-white">{{ $product->user->name }}</p>
+                                <div class="flex items-center gap-1 text-xs mt-0.5">
+                                    <svg class="w-3 h-3 text-yellow-400 fill-current" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                                    <span class="font-bold text-gray-700">{{ number_format($product->user->averageRating(), 1) }}</span>
+                                    <span class="text-gray-500">({{ $product->user->reviewCount() }} ulasan)</span>
+                                </div>
                             </div>
                             <a href="{{ route('seller.show', $product->user) }}"
                                 class="text-sm font-medium text-brand-violet hover:text-brand-magenta transition-colors">

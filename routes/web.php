@@ -9,6 +9,7 @@ use App\Http\Controllers\HistoryController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\SellerController;
 use Illuminate\Support\Facades\Route;
 
@@ -54,6 +55,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/checkout/{transaction}', [CheckoutController::class, 'show'])->name('checkout.show');
 
     Route::get('/history', [HistoryController::class, 'index'])->name('histories.index');
+    
+    Route::post('/reviews/{detail}', [ReviewController::class, 'store'])->name('reviews.store');
 });
 
 /*
