@@ -102,10 +102,12 @@
                         </div>
 
                         <div class="mt-auto grid grid-cols-1 md:grid-cols-2 gap-4 pt-6 border-t border-white/10">
-                            <button
-                                class="w-full flex items-center justify-center px-4 py-4 border border-white/10 text-base font-bold rounded-xl text-gray-300 bg-[#222] hover:bg-[#333] hover:text-white hover:border-brand-violet transition-all duration-300 md:col-span-2 lg:col-span-1">
+                            @if($product->user_id !== Auth::id())
+                                <a href="{{ route('chat.start', $product) }}" 
+                                class="w-full flex items-center justify-center px-4 py-4 border border-white/10 text-base font-bold rounded-xl text-gray-300 bg-[#222] hover:bg-[#333] hover:text-white hover:border-brand-violet transition-all duration-300 md:col-span-2 lg:col-span-1 decoration-transparent">
                                 Chat Penjual
-                            </button>
+                                </a>
+                            @endif
 
                             <form action="{{ route('carts.store', $product) }}" method="POST"
                                 class="w-full md:col-span-2 lg:col-span-1">

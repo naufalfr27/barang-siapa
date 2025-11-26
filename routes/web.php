@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\AdminProductController;
 use App\Http\Controllers\API\MidtransController;
 use App\Http\Controllers\CartController;
+use App\Http\Controllers\ChatController;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\HistoryController;
 use App\Http\Controllers\ProductController;
@@ -57,6 +58,12 @@ Route::middleware('auth')->group(function () {
     Route::get('/history', [HistoryController::class, 'index'])->name('histories.index');
     
     Route::post('/reviews/{detail}', [ReviewController::class, 'store'])->name('reviews.store');
+
+    Route::get('/chat', [ChatController::class, 'index'])->name('chat.index');
+    Route::get('/chat/{conversation}', [ChatController::class, 'show'])->name('chat.show');
+    Route::post('/chat/{conversation}', [ChatController::class, 'store'])->name('chat.store');
+    
+    Route::get('/chat/start/{product}', [ChatController::class, 'startChat'])->name('chat.start');
 });
 
 /*

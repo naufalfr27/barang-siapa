@@ -59,7 +59,7 @@
                 {{-- Menu Katalog & Jual --}}
                 <div class="hidden lg:flex items-center gap-6 mr-2">
                     <a href="{{ route('home') }}" class="text-sm font-medium text-gray-300 hover:text-white transition-colors relative group">
-                        Belanja
+                        Katalog
                         <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-brand-violet transition-all group-hover:w-full"></span>
                     </a>
                     
@@ -75,10 +75,16 @@
 
                 <div class="h-6 w-px bg-white/10 hidden lg:block"></div>
 
-                {{-- Cart (Hanya User Biasa) --}}
+                {{-- Cart & Chat (Hanya User Biasa) --}}
                 @auth
                     @if(!Auth::user()->isAdmin())
-                        <a href="{{ route('carts.index') }}" class="relative p-2 text-gray-300 hover:text-white transition-colors group">
+                        <a href="{{ route('chat.index') }}" class="relative p-2 text-gray-300 hover:text-white transition-colors group" title="Chat">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 group-hover:-translate-y-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                            </svg>
+                        </a>
+
+                        <a href="{{ route('carts.index') }}" class="relative p-2 text-gray-300 hover:text-white transition-colors group" title="Keranjang">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 group-hover:-translate-y-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
                             </svg>
@@ -163,6 +169,7 @@
                 @if(!Auth::user()->isAdmin())
                     <x-responsive-nav-link :href="route('products.create')" class="text-gray-300 hover:text-white hover:bg-white/10 rounded-lg">Jual Barang</x-responsive-nav-link>
                     <x-responsive-nav-link :href="route('carts.index')" class="text-gray-300 hover:text-white hover:bg-white/10 rounded-lg">Keranjang</x-responsive-nav-link>
+                    <x-responsive-nav-link :href="route('chat.index')" class="text-gray-300 hover:text-white hover:bg-white/10 rounded-lg">Pesan Masuk</x-responsive-nav-link>
                 @endif
             @endauth
         </div>
@@ -186,6 +193,7 @@
                     @if(!Auth::user()->isAdmin())
                         <x-responsive-nav-link :href="route('histories.index')" class="text-white hover:text-white">Riwayat Belanja</x-responsive-nav-link>
                     @endif
+                    
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
                         <x-responsive-nav-link :href="route('logout')" onclick="event.preventDefault(); this.closest('form').submit();" class="text-red-400 hover:text-red-300">Log Out</x-responsive-nav-link>
